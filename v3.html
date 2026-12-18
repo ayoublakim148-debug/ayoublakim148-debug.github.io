@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayoub Lakim – Développeur Full-Stack</title>
+<meta name="description" content="Portfolio d'Ayoub Lakim, développeur Full-Stack & Mobile à Paris (EEMI). Projets C#/.NET MAUI, Node.js, SQL. Recherche stage et alternance Master en développement web 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f3;--card:#ffffff;--ink:#0c0e12;--mute:#5d6470;--acc:#ff5a1f;--line:rgba(12,14,18,.1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.98;margin:0}
+a{color:inherit}
+.acc{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(12,14,18,.12)}
+.btn.main{background:var(--ink);color:#fff;border:0}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(12,14,18,.08);max-width:calc(100% - 24px)}
+header .logo{font:700 14px "Inter Tight",sans-serif;text-decoration:none;padding:8px 14px;white-space:nowrap}
+header .logo b{color:var(--acc)}
+header nav{display:flex;gap:2px}
+header nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:999px;white-space:nowrap}
+header nav a:hover{color:var(--ink);background:rgba(12,14,18,.06)}
+header .cta{background:var(--ink);color:#fff!important}
+@media(max-width:700px){header nav a:not(.cta){display:none}}
+</style>
+<header>
+  <a class="logo" href="#top"><b>&lt;/&gt;</b> Ayoub Lakim</a>
+  <nav><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a class="cta" href="#contact">Contact</a></nav>
+</header>
+
+<style>
+#stage{height:600vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 65% 40%,#ffffff 0%,#eef0f3 55%,#dfe3e9 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ch{position:absolute;left:clamp(20px,6vw,90px);top:50%;transform:translateY(-46%);max-width:min(520px,88vw);opacity:0;pointer-events:none;transition:opacity .5s,transform .7s}
+.ch.on{opacity:1;pointer-events:auto;transform:translateY(-50%)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#1fbf6b;box-shadow:0 0 0 4px rgba(31,191,107,.18)}
+.ch h1{font-size:clamp(56px,8.5vw,128px)}
+.ch h2{font-size:clamp(46px,6.5vw,92px)}
+.ch p{color:var(--mute);font-size:18px;margin:22px 0 0;max-width:38ch}
+.ch .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.plist{margin-top:24px;display:grid;gap:10px}
+.plist div{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.7);transition:border-color .4s,box-shadow .4s,transform .4s}
+.plist div.on{border-color:var(--acc);box-shadow:0 12px 30px rgba(255,90,31,.15);transform:translateX(6px)}
+.plist b{font:800 24px "Inter Tight",sans-serif;letter-spacing:-.02em;display:block}
+.plist span{font-size:14px;color:var(--mute)}
+.prog{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:var(--mute)}
+.prog i{width:28px;height:4px;border-radius:4px;background:rgba(12,14,18,.12);overflow:hidden;position:relative}
+.prog i b{position:absolute;inset:0;width:0;background:var(--ink)}
+.loading{position:absolute;right:clamp(20px,8vw,120px);top:50%;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.ch{top:auto;bottom:64px;transform:none}.ch.on{transform:none}.ch h1{font-size:clamp(46px,13vw,72px)}.ch h2{font-size:clamp(40px,11vw,60px)}.ch p{font-size:15px;margin-top:14px}.plist b{font-size:20px}.tags{display:none}}
+</style>
+<div id="stage">
+  <div class="pin" id="top">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="loading" id="loading">Chargement du MacBook 3D…</div>
+    <div class="ch" data-a="0" data-b=".14">
+      <div class="pill"><i></i>Disponible · stage & alternance</div>
+      <h1>Ayoub<br>Lakim<span class="acc">.</span></h1>
+      <p>Développeur Full-Stack &amp; Mobile, Bachelor 3 à l'EEMI Paris. Faites défiler pour ouvrir.</p>
+    </div>
+    <div class="ch" data-a=".18" data-b=".5">
+      <h2>Du front<br>au back<span class="acc">.</span></h2>
+      <p>Je construis des applications complètes : interface, API et base de données.</p>
+      <div class="tags"><span>C#</span><span>.NET MAUI</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>SQL</span><span>Git</span></div>
+    </div>
+    <div class="ch" data-a=".55" data-b=".82">
+      <h2>Mes projets<span class="acc">.</span></h2>
+      <div class="plist"><div id="pl0"><b>PFE-STOCK</b><span>Application Android de gestion de stock · C# · .NET MAUI · SQLite</span></div><div id="pl1"><b>Dar Safa</b><span>Boutique en ligne full-stack · Node.js · Express · Turso</span></div></div>
+    </div>
+    <div class="ch" data-a=".86" data-b="1.01">
+      <h2>Prêt à<br>démarrer<span class="acc">.</span></h2>
+      <p>Stage immédiat en développement web / full-stack, et alternance Master dès septembre 2027.</p>
+      <div class="row"><a class="btn main" href="#contact">Me contacter</a><a class="btn" href="#projets">Voir les projets</a></div>
+    </div>
+    <div class="prog" aria-hidden="true"><i><b id="pb0"></b></i><i><b id="pb1"></b></i><i><b id="pb2"></b></i><i><b id="pb3"></b></i></div>
+  </div>
+</div>
+
+<style>
+.sec{max-width:1180px;margin:0 auto;padding:120px 24px}
+.sec h2{font-size:clamp(44px,6vw,84px);margin-bottom:44px}
+.white{background:#fff}
+.about{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:28px;display:block;box-shadow:0 40px 80px rgba(12,14,18,.18)}
+.about p{font-size:19px;color:#2b3039;margin:0 0 18px;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--bg)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:320px}}
+</style>
+<div class="white"><section class="sec" id="apropos">
+  <div class="about">
+    <img src="photoCV.jpeg" alt="Photo d'Ayoub Lakim, développeur Full-Stack à Paris" width="832" height="1248" loading="lazy">
+    <div>
+      <h2>À propos<span class="acc">.</span></h2>
+      <p>Je réalise des projets complets du front-end au back-end et à la base de données (C#/.NET MAUI, JavaScript/Node.js, SQL).</p>
+      <p>Mon parcours en économie-gestion et mon expérience dans le secteur bancaire m'ont apporté rigueur, sens de l'analyse et compréhension des besoins métier. Curieux, autonome et à l'aise en équipe.</p>
+      <div class="chips"><span>Boulogne-Billancourt / Paris</span><span>EEMI Paris</span><span>Web &amp; mobile</span></div>
+    </div>
+  </div>
+</section></div>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.skill{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line)}
+.skill h3{font-size:24px;letter-spacing:-.02em;margin-bottom:18px}
+.skill ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skill li{font-size:14px;font-weight:600;padding:7px 12px;border-radius:10px;background:var(--bg)}
+</style>
+<section class="sec" id="competences">
+  <h2>Compétences<span class="acc">.</span></h2>
+  <div class="skills" id="skills"></div>
+</section>
+
+<style>
+.projs{display:grid;gap:22px}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--bg)}
+.proj img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+.proj .in{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.proj h3{font-size:clamp(36px,4vw,54px);margin-bottom:14px}
+.proj p{color:#2b3039;margin:0 0 16px}
+.proj .st{font-size:14px;font-weight:600;color:var(--acc);margin-bottom:24px}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj img{min-height:220px}}
+</style>
+<div class="white"><section class="sec" id="projets">
+  <h2>Projets<span class="acc">.</span></h2>
+  <div class="projs" id="projs"></div>
+</section></div>
+
+<style>
+.tl{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
+.step time{font-size:15px;font-weight:600;color:var(--acc);padding-top:6px}
+.step h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em}
+.step p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="sec" id="parcours">
+  <h2>Parcours<span class="acc">.</span></h2>
+  <div class="tl" id="tl"></div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:#fff}
+.contact .sec{text-align:center}
+.contact h2{font-size:clamp(52px,8.5vw,120px)}
+.contact p{color:#b7bcc6;font-size:19px;max-width:520px;margin:0 auto 32px}
+.contact .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.contact .btn{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.16)}
+.contact .btn.main{background:var(--acc);color:#fff}
+.contact .mail{display:block;margin-top:24px;color:#b7bcc6;font-size:15px}
+footer{max-width:1180px;margin:0 auto;padding:28px 24px 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8b919c;font-size:14px;border-top:1px solid rgba(255,255,255,.1)}
+</style>
+<div class="contact"><section class="sec" id="contact">
+  <h2>Travaillons<br>ensemble<span class="acc">.</span></h2>
+  <p>Une opportunité de stage ou d'alternance ? Écrivez-moi, je réponds rapidement.</p>
+  <div class="row">
+    <button class="btn main" id="copyMail" type="button">Copier mon e-mail</button>
+    <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ayoublakim148@gmail.com" target="_blank" rel="noopener">Écrire via Gmail</a>
+    <a class="btn" href="https://outlook.office.com/mail/deeplink/compose?to=ayoublakim148@gmail.com" target="_blank" rel="noopener">Écrire via Outlook</a>
+    <a class="btn" href="https://github.com/ayoublakim148-debug" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <span class="mail">ayoublakim148@gmail.com</span>
+</section>
+<footer><span>© 2026 Ayoub Lakim</span><span>Modèle 3D MacBook : pmndrs (licence libre) · rendu Three.js</span></footer></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const skills=[["Langages",["C#","C++","JavaScript","HTML","CSS","SQL"]],["Développement et API",[".NET MAUI","ADO.NET","XAML","Node.js","Express","API REST"]],["Bases de données",["MySQL","SQL Server","SQLite","Turso"]],["Outils et méthodes",["Git","GitHub","Visual Studio","Android SDK","POO","MVVM"]]];
+document.getElementById('skills').innerHTML=skills.map(([t,l])=>`<div class="skill"><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const projs=[{t:"PFE-STOCK",i:"pfe-stock.jpg",d:"Application Android de gestion de stock : produits, catégories, mouvements, transferts, tableau de bord, 3 rôles utilisateurs avec authentification.",s:"C# · .NET MAUI · XAML · MVVM · SQLite"},{t:"Dar Safa",i:"dar-safa.jpg",d:"Site web de boutique en ligne développé en full-stack : front-end en HTML, CSS et JavaScript, back-end Node.js/Express et base de données SQLite hébergée sur Turso.",s:"HTML · CSS · JavaScript · Node.js · Express · SQLite (Turso)"}];
+document.getElementById('projs').innerHTML=projs.map(p=>`<article class="proj"><img src="${p.i}" alt="Aperçu du projet ${p.t}" loading="lazy"><div class="in"><h3>${p.t}</h3><p>${p.d}</p><div class="st">${p.s}</div><div><a class="btn" href="https://github.com/ayoublakim148-debug" target="_blank" rel="noopener">Voir sur GitHub →</a></div></div></article>`).join('');
+const tl=[["2026 – 2027","Bachelor 3 Développement Full-Stack","EEMI Paris"],["2023 – 2026","Technicien spécialisé en développement informatique","Maroc"],["2022 – 2023","Analyste d'octroi de crédit","Wafasalaf"],["2019 – 2022","Licence sciences économiques et gestion","Université Hassan II Casablanca"]];
+document.getElementById('tl').innerHTML=tl.map(([y,t,w])=>`<div class="step"><time>${y}</time><div><h3>${t}</h3><p>${w}</p></div></div>`).join('');
+const cm=document.getElementById('copyMail');
+cm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ayoublakim148@gmail.com');cm.textContent='E-mail copié ✓'}catch(e){cm.textContent='ayoublakim148@gmail.com'}setTimeout(()=>cm.textContent='Copier mon e-mail',2500)});
+
+const stage=document.getElementById('stage'),chs=[...document.querySelectorAll('.ch')];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ss=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
+const prog=()=>cl((scrollY-stage.offsetTop)/(stage.offsetHeight-innerHeight));
+const seg=[[0,.16],[.16,.53],[.53,.84],[.84,1]];
+function ui(p){
+ chs.forEach(c=>c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b));
+ seg.forEach(([a,b],i)=>document.getElementById('pb'+i).style.width=(cl((p-a)/(b-a))*100)+'%');
+ document.getElementById('pl0').classList.toggle('on',p>=.55&&p<.685);
+ document.getElementById('pl1').classList.toggle('on',p>=.685&&p<.84);
+}
+addEventListener('scroll',()=>ui(prog()),{passive:true});ui(prog());
+
+if(window.THREE&&THREE.GLTFLoader){
+const T=THREE,cv=document.getElementById('gl');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0x000000,0);
+const S=new T.Scene();
+const pm=new T.PMREMGenerator(R);
+if(T.RoomEnvironment)S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;
+const C=new T.PerspectiveCamera(32,1,.05,100);
+S.add(new T.HemisphereLight(0xffffff,0xc9cdd6,.6));
+const sun=new T.DirectionalLight(0xffffff,1.6);sun.position.set(3,8,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:20});sun.shadow.bias=-.0004;S.add(sun);
+const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.16}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+
+function rr(w,h,r){const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+const capG=new T.ExtrudeGeometry(rr(.62,.62,.12),{depth:.26,bevelEnabled:true,bevelThickness:.06,bevelSize:.05,bevelSegments:5,curveSegments:8});capG.translate(0,0,-.13);
+const labels=[["C#","w"],["JS","a"],["SQL","w"],["Node","d"],[".NET","w"],["Git","w"],["API","d"],["</>","a"],["HTML","w"],["CSS","w"],["Express","d"],["MAUI","w"]];
+const sty={w:{c:0xf6f6f4,t:'#0c0e12'},d:{c:0x1b1d22,t:'#ffffff'},a:{c:0xff5a1f,t:'#ffffff'}};
+const caps=[];
+const spots=[[-4.6,2.6,-2.5],[4.8,3.3,-3],[-3.2,.9,1.4],[3.6,.8,1.8],[-5.8,4.4,-5],[1.6,4.5,-4],[-1.9,3.9,-3.4],[5.9,1.8,-1],[-6.4,1.3,-1.5],[2.9,2.6,.6],[-2.4,5.2,-6],[6.6,4.8,-6]];
+labels.forEach(([t,k],i)=>{const g=new T.Group();
+ const m=new T.Mesh(capG,new T.MeshPhysicalMaterial({color:sty[k].c,roughness:.38,metalness:0,clearcoat:.7,clearcoatRoughness:.25}));m.castShadow=true;g.add(m);
+ const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=sty[k].t;x.textAlign='center';x.textBaseline='middle';x.font=`700 ${t.length>4?62:t.length>3?78:96}px "Inter Tight",Inter,sans-serif`;x.fillText(t,128,132);
+ const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;tx.anisotropy=4;
+ const lab=new T.Mesh(new T.PlaneGeometry(.58,.58),new T.MeshBasicMaterial({map:tx,transparent:true,toneMapped:false}));lab.position.z=.195;g.add(lab);g.userData={c,x,t,k};
+ const [px,py,pz]=spots[i];g.position.set(px,py,pz);g.userData.b=new T.Vector3(px,py,pz);g.userData.r=[Math.random()*6,Math.random()*6,Math.random()*6];g.userData.s=.6+Math.random()*.6;
+ g.scale.setScalar(.9+Math.random()*.5);S.add(g);caps.push(g)});
+
+const sc=document.createElement('canvas');sc.width=1280;sc.height=830;const sg=sc.getContext('2d');
+const st=new T.CanvasTexture(sc);st.encoding=T.sRGBEncoding;st.anisotropy=8;
+const scrM=new T.MeshBasicMaterial({map:st,toneMapped:false,color:0x000000});
+const imgs={};["pfe-stock.jpg","dar-safa.jpg"].forEach(n=>{const im=new Image();im.onload=()=>{imgs[n]=im;last=''};im.src=n});
+const code=[["c","// server.js · Dar Safa"],["k","import ","v","express ","k","from ","s","'express'"],["k","import ","v","{ db } ","k","from ","s","'./turso.js'"],["",""],["k","const ","v","app = ","f","express","p","()"],["",""],["v","app.","f","get","p","(","s","'/api/produits'","p",", ","k","async ","p","(req, res) => {"],["k","  const ","v","{ rows } = ","k","await ","v","db.","f","execute","p","("],["s","    'SELECT * FROM produits WHERE stock > 0'"],["p","  )"],["v","  res.","f","json","p","(rows)"],["p","})"],["",""],["v","app.","f","listen","p","(3000)"]];
+const col={c:'#8a93a6',k:'#d73a49',v:'#24292f',f:'#6f42c1',p:'#24292f',s:'#0a7d4b','':'#24292f'};
+function chrome(title){sg.fillStyle='#f3f4f6';sg.fillRect(0,0,1280,56);['#ff5f57','#febc2e','#28c840'].forEach((c,i)=>{sg.fillStyle=c;sg.beginPath();sg.arc(30+i*26,28,8,0,7);sg.fill()});sg.fillStyle='#6b7280';sg.font='600 20px Inter,sans-serif';sg.textAlign='center';sg.fillText(title,640,35);sg.textAlign='left'}
+let last='';
+function screen(p){let key;
+ if(p<.53){const n=Math.floor(ss(.22,.5,p)*520);key='c'+n;if(key===last)return;last=key;
+  sg.fillStyle='#ffffff';sg.fillRect(0,0,1280,830);chrome('server.js — Ayoub Lakim');
+  sg.fillStyle='#f6f8fa';sg.fillRect(0,56,64,774);sg.font='500 27px Menlo,Consolas,monospace';
+  let left=n,y=106;code.forEach((ln,li)=>{sg.fillStyle='#9aa1ad';sg.fillText(String(li+1).padStart(2,' '),14,y);let x=86;for(let i=0;i<ln.length;i+=2){if(left<=0)break;const t=ln[i+1].slice(0,left);left-=ln[i+1].length;sg.fillStyle=col[ln[i]];sg.fillText(t,x,y);x+=sg.measureText(t).width}y+=48});
+  sg.fillStyle='#ff5a1f';sg.fillRect(86,y-34,4,32);
+ }else if(p<.84){const n=p<.685?"pfe-stock.jpg":"dar-safa.jpg",im=imgs[n];key='p'+n+!!im;if(key===last)return;last=key;
+  sg.fillStyle='#0c0e12';sg.fillRect(0,0,1280,830);chrome(n==="pfe-stock.jpg"?'PFE-STOCK — .NET MAUI':'Dar Safa — boutique en ligne');
+  if(im){const r=Math.max(1280/im.width,774/im.height),w=im.width*r,h=im.height*r;sg.drawImage(im,(1280-w)/2,56+(774-h)/2,w,h)}
+  const gr=sg.createLinearGradient(0,560,0,830);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.85)');sg.fillStyle=gr;sg.fillRect(0,560,1280,270);
+  sg.fillStyle='#fff';sg.font='800 76px "Inter Tight",sans-serif';sg.fillText(n==="pfe-stock.jpg"?'PFE-STOCK':'Dar Safa',50,760);
+  sg.fillStyle='#ff8a5c';sg.font='600 26px Inter,sans-serif';sg.fillText(n==="pfe-stock.jpg"?'C# · .NET MAUI · MVVM · SQLite':'Node.js · Express · SQLite (Turso)',52,800);
+ }else{key='h';if(key===last)return;last=key;
+  sg.fillStyle='#ff5a1f';sg.fillRect(0,0,1280,830);
+  sg.fillStyle='#fff';sg.textAlign='center';sg.font='800 140px "Inter Tight",sans-serif';sg.fillText('Ayoub Lakim',640,400);
+  sg.font='600 38px Inter,sans-serif';sg.fillText('Développeur Full-Stack & Mobile',640,475);
+  sg.font='600 28px Inter,sans-serif';sg.fillStyle='rgba(255,255,255,.85)';sg.fillText('ayoublakim148@gmail.com',640,560);sg.textAlign='left'}
+ st.needsUpdate=true}
+document.fonts&&document.fonts.ready.then(()=>{last='';caps.forEach(g=>{const {c,x,t,k}=g.userData;x.clearRect(0,0,256,256);x.fillStyle=sty[k].t;x.font=`700 ${t.length>4?62:t.length>3?78:96}px "Inter Tight",Inter,sans-serif`;x.fillText(t,128,132);g.children[1].material.map.needsUpdate=true})});
+
+const mac=new T.Group();S.add(mac);let top=null,ready=false;
+const dl=new T.DRACOLoader();dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/gltf/');
+const gl=new T.GLTFLoader();gl.setDRACOLoader(dl);
+gl.load('macbook.gltf',g=>{
+ const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material&&o.material.envMapIntensity!==undefined)o.material.envMapIntensity=1}if(/AppleLogo/.test(o.name))o.visible=false});
+ top=m.getObjectByName('Top');
+ const glass=[];top.traverse(o=>{if(o.isMesh&&o.material&&o.material.name==='DisplayGlass')glass.push(o)});
+ if(glass[0]){const gg=glass[0].geometry;gg.computeBoundingBox();const b=gg.boundingBox;const w=(b.max.x-b.min.x)*.985,d=(b.max.z-b.min.z)*.975;
+  const pl=new T.Mesh(new T.PlaneGeometry(w,d),scrM);pl.rotation.x=-Math.PI/2;pl.position.set((b.min.x+b.max.x)/2,b.max.y+.004,(b.min.z+b.max.z)/2);pl.scale.x=1;glass[0].parent.add(pl);pl.position.applyMatrix4(glass[0].matrix);window.__scr=pl}
+ const box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),ct=box.getCenter(new T.Vector3());
+ const k=3.3/Math.max(sz.x,sz.z);m.scale.multiplyScalar(k);
+ const box2=new T.Box3().setFromObject(m),ct2=box2.getCenter(new T.Vector3());m.position.x-=ct2.x;m.position.z-=ct2.z;m.position.y-=box2.min.y;
+ mac.add(m);ready=true;document.getElementById('loading').remove();
+},undefined,()=>{document.getElementById('loading').textContent='Le modèle 3D n\'a pas pu se charger.'});
+
+const K=[
+ {p:0,  c:[5.2,4.2,8.6],l:[0,.6,0],ry:-.55},
+ {p:.16,c:[4.2,3.2,7.4],l:[0,.8,0],ry:-.35},
+ {p:.34,c:[0,2.6,7.2], l:[0,1.1,0],ry:-.05},
+ {p:.53,c:[-4.4,2.4,6.2],l:[0,1.2,0],ry:.4},
+ {p:.685,c:[4.2,2.2,6.4],l:[0,1.2,0],ry:-.38},
+ {p:.84,c:[-2.4,2,6.6],l:[0,1.2,0],ry:.22},
+ {p:1,  c:[.2,1.75,4.6],l:[0,1.45,0],ry:0}];
+function at(p){let i=0;while(i<K.length-2&&p>K[i+1].p)i++;const a=K[i],b=K[i+1],t=ss(a.p,b.p,p),m=(x,y)=>x+(y-x)*t;return{c:a.c.map((v,j)=>m(v,b.c[j])),l:a.l.map((v,j)=>m(v,b.l[j])),ry:m(a.ry,b.ry)}}
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<760?46:32;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+let sp=prog(),look=new T.Vector3();const clock=new T.Clock();
+function frame(){
+ const t=clock.getElapsedTime();sp+=(prog()-sp)*(still?1:.085);
+ const k=at(sp),narrow=innerWidth<760,end=ss(.88,1,sp),off=narrow?0:-1.5*(1-.5*end);
+ C.position.set(k.c[0]+mx*.5,k.c[1]-my*.3+(narrow?1.4:0),k.c[2]+(narrow?3:0));
+ look.set(k.l[0]+off,k.l[1]+(narrow?.9:0),k.l[2]);C.lookAt(look);
+ mac.rotation.y=k.ry;mac.position.y=.12+Math.sin(t*.9)*.05;
+ if(top){const o=ss(.16,.34,sp);top.rotation.x=Math.PI-o*(Math.PI-1.31)}
+ const on=ss(.24,.36,sp);scrM.color.setScalar(on);
+ screen(sp);
+ caps.forEach((g,i)=>{const u=g.userData;g.position.set(u.b.x,u.b.y+Math.sin(t*u.s+i)*.18+sp*(1.5+i%3),u.b.z);g.rotation.set(u.r[0]+t*.15*u.s+sp*2,u.r[1]+t*.2*u.s+sp*1.5,u.r[2])});
+ R.render(S,C);
+ if(!still)requestAnimationFrame(frame);
+}
+frame();
+if(still)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+}
+}
+</script>
+</body>
+</html>
