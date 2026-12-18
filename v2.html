@@ -296,7 +296,7 @@ const K=[
  {p:.5, c:[-4.2,2.2,5.2],l:[0,1,0],ry:.45,lid:1},
  {p:.675,c:[3.8,1.9,5.4],l:[0,1,-.2],ry:-.4,lid:1},
  {p:.83,c:[-2.6,1.7,5.6],l:[0,1,-.2],ry:.25,lid:1},
- {p:1,  c:[0,1.32,2.55],l:[0,1.18,-1],ry:0,lid:1}];
+ {p:1,  c:[.4,1.4,3.6],l:[0,1.18,-1],ry:0,lid:1}];
 function at(p){let i=0;while(i<K.length-2&&p>K[i+1].p)i++;const a=K[i],b=K[i+1],t=ss(a.p,b.p,p),m=(x,y)=>x+(y-x)*t;
  return{c:a.c.map((v,k)=>m(v,b.c[k])),l:a.l.map((v,k)=>m(v,b.l[k])),ry:m(a.ry,b.ry)}}
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
@@ -307,14 +307,14 @@ function frame(){
  const t=clock.getElapsedTime(),p=prog();sp+=(p-sp)*(still?1:.08);
  const k=at(sp),narrow=innerWidth<760,off=narrow?0:-1.25;
  C.position.set(k.c[0]+mx*.4+off*.35,k.c[1]-my*.25+(narrow?1.1:0),k.c[2]+(narrow?2.2:0));
- look.set(k.l[0]+off*(1-ss(.86,1,sp)),k.l[1]+(narrow?.5*(1-ss(.86,1,sp)):0),k.l[2]);C.lookAt(look);
+ look.set(k.l[0]+off*(1-.45*ss(.86,1,sp)),k.l[1]+(narrow?.5*(1-ss(.86,1,sp)):0),k.l[2]);C.lookAt(look);
  mac.rotation.y=k.ry;mac.position.y=Math.sin(t*.8)*.03;
  const o=ss(.13,.3,sp);
  lid.rotation.x=(1-o)*(Math.PI/2)+o*(-.28);
  const on=ss(.2,.32,sp);scrM.color.setScalar(on);glow.intensity=on*1.6;kb.material.emissiveIntensity=on*.35;
  screen(sp);
  const end=ss(.86,1,sp);S.background.copy(BG).lerp(BG2,end*.85);S.fog.color.copy(S.background);
- floaters.forEach(f=>{const u=f.userData,a=u.a+t*.02+sp*1.2;f.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*u.sp*6+u.ph)*.25,Math.sin(a)*u.r-2);f.lookAt(C.position);f.material.opacity=.55*(1-end*.6)});
+ floaters.forEach(f=>{const u=f.userData,a=u.a+t*.02+sp*1.2;f.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*u.sp*6+u.ph)*.25,Math.sin(a)*u.r-2);f.lookAt(C.position);f.material.opacity=.55*(1-end*.6)*cl((f.position.distanceTo(C.position)-3.5)/3)});
  const pa=pg.attributes.position.array;for(let i=0;i<N;i++){pa[i*3+1]+=pv[i]*.006;if(pa[i*3+1]>14)pa[i*3+1]=0}pg.attributes.position.needsUpdate=true;
  grid.position.z=(sp*8)%1;
  R.render(S,C);
