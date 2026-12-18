@@ -267,11 +267,11 @@ const lc=document.createElement('canvas');lc.width=900;lc.height=1272;const lx=l
 const ltx=new T.CanvasTexture(lc);ltx.encoding=T.sRGBEncoding;ltx.anisotropy=8;
 function letter(){lx.fillStyle='#fdfdfb';lx.fillRect(0,0,900,1272);
  lx.fillStyle='#0c0e12';lx.font='800 46px "Inter Tight",sans-serif';lx.fillText('Ayoub Lakim',70,112);
- lx.font='500 22px Inter,sans-serif';lx.fillStyle='#5d6470';lx.fillText('Développeur Full-Stack & Mobile · Paris',70,150);lx.fillText('ayoublakim148@gmail.com',70,182);
+ lx.font='500 22px Inter,sans-serif';lx.fillStyle='#3a404b';lx.fillText('Développeur Full-Stack & Mobile · Paris',70,150);lx.fillText('ayoublakim148@gmail.com',70,182);
  lx.fillStyle='#0c0e12';lx.fillRect(70,218,70,4);
  lx.font='700 32px "Inter Tight",sans-serif';lx.fillText('Lettre de motivation',70,296);
  const ps=["Madame, Monsieur,","Étudiant en Bachelor 3 Développement Full-Stack à l'EEMI Paris, je recherche un stage en développement web dès maintenant, puis une alternance en Master à partir de septembre 2027.","Je conçois des applications complètes, de l'interface à la base de données : une application Android de gestion de stock en C# / .NET MAUI (PFE-STOCK) et une boutique en ligne en Node.js / Express avec SQLite sur Turso (Dar Safa).","Mon parcours en économie-gestion et mon expérience d'analyste crédit chez Wafasalaf m'ont appris la rigueur et l'écoute des besoins métier. Curieux et autonome, j'aime travailler en équipe.","Je serais ravi d'échanger avec vous sur vos projets."];
- lx.font='400 24px Inter,sans-serif';lx.fillStyle='#2b3039';let y=360;
+ lx.font='500 24px Inter,sans-serif';lx.fillStyle='#14171c';let y=360;
  ps.forEach(p=>{let line='';p.split(' ').forEach(w=>{const tst=line?line+' '+w:w;if(lx.measureText(tst).width>760){lx.fillText(line,70,y);y+=37;line=w}else line=tst});lx.fillText(line,70,y);y+=58});
  lx.font='italic 500 34px Georgia,serif';lx.fillStyle='#0c0e12';lx.fillText('Ayoub Lakim',70,y+30);
  ltx.needsUpdate=true}
@@ -320,7 +320,7 @@ function frame(){
  const f2=ss(.88,.99,sp);
  if(window.__scr&&f2>0.001){window.__scr.getWorldPosition(_p);window.__scr.getWorldQuaternion(_q);
   _f.set(0,0,-1).applyQuaternion(C.quaternion);_r.set(1,0,0).applyQuaternion(C.quaternion);_u.set(0,1,0).applyQuaternion(C.quaternion);
-  const tg=C.position.clone().addScaledVector(_f,2.3).addScaledVector(_r,narrow?0:.52).addScaledVector(_u,narrow?.12:-.02);
+  const tg=C.position.clone().addScaledVector(_f,narrow?2.9:3.05).addScaledVector(_r,narrow?0:.68).addScaledVector(_u,narrow?.12:-.02);
   paper.position.lerpVectors(_p,tg,f2);paper.position.y+=Math.sin(f2*Math.PI)*.35;
   paper.quaternion.copy(_q).slerp(C.quaternion,f2);paper.rotateZ(-.07*f2+Math.sin(t*1.3)*.015*f2);paper.rotateX(Math.sin(f2*Math.PI)*.4);
   paper.scale.setScalar(.3+.7*f2);paper.visible=true}else paper.visible=false;
