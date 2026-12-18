@@ -95,12 +95,12 @@ header .cta{background:var(--ink);color:#fff!important}
 .sec{max-width:1180px;margin:0 auto;padding:120px 24px}
 .sec h2{font-size:clamp(44px,6vw,84px);margin-bottom:44px}
 .white{background:#fff}
-.about{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.about{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
 .about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:28px;display:block;box-shadow:0 40px 80px rgba(12,14,18,.18)}
 .about p{font-size:19px;color:#2b3039;margin:0 0 18px;max-width:58ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .chips span{font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--bg)}
-@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:320px}}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:180px}}
 </style>
 <div class="white"><section class="sec" id="apropos">
   <div class="about">
@@ -256,12 +256,28 @@ function screen(p){let key;
   sg.fillStyle='#fff';sg.font='800 76px "Inter Tight",sans-serif';sg.fillText(n==="pfe-stock.jpg"?'PFE-STOCK':'Dar Safa',50,760);
   sg.fillStyle='#ff8a5c';sg.font='600 26px Inter,sans-serif';sg.fillText(n==="pfe-stock.jpg"?'C# · .NET MAUI · MVVM · SQLite':'Node.js · Express · SQLite (Turso)',52,800);
  }else{key='h';if(key===last)return;last=key;
-  sg.fillStyle='#ff5a1f';sg.fillRect(0,0,1280,830);
+  const g2=sg.createLinearGradient(0,0,1280,830);g2.addColorStop(0,'#1b1e25');g2.addColorStop(1,'#3a404d');sg.fillStyle=g2;sg.fillRect(0,0,1280,830);
   sg.fillStyle='#fff';sg.textAlign='center';sg.font='800 140px "Inter Tight",sans-serif';sg.fillText('Ayoub Lakim',640,400);
   sg.font='600 38px Inter,sans-serif';sg.fillText('Développeur Full-Stack & Mobile',640,475);
-  sg.font='600 28px Inter,sans-serif';sg.fillStyle='rgba(255,255,255,.85)';sg.fillText('ayoublakim148@gmail.com',640,560);sg.textAlign='left'}
+  sg.font='600 28px Inter,sans-serif';sg.fillStyle='rgba(255,255,255,.85)';sg.fillText('ayoublakim148@gmail.com',640,560);sg.font='600 26px Inter,sans-serif';sg.fillStyle='#ffffff';sg.fillText('Lettre de motivation  ↓',640,680);sg.textAlign='left'}
  st.needsUpdate=true}
 document.fonts&&document.fonts.ready.then(()=>{last='';caps.forEach(g=>{const {c,x,t,k}=g.userData;x.clearRect(0,0,256,256);x.fillStyle=sty[k].t;x.font=`700 ${t.length>4?62:t.length>3?78:96}px "Inter Tight",Inter,sans-serif`;x.fillText(t,128,132);g.children[1].material.map.needsUpdate=true})});
+
+const lc=document.createElement('canvas');lc.width=900;lc.height=1272;const lx=lc.getContext('2d');
+const ltx=new T.CanvasTexture(lc);ltx.encoding=T.sRGBEncoding;ltx.anisotropy=8;
+function letter(){lx.fillStyle='#fdfdfb';lx.fillRect(0,0,900,1272);
+ lx.fillStyle='#0c0e12';lx.font='800 46px "Inter Tight",sans-serif';lx.fillText('Ayoub Lakim',70,112);
+ lx.font='500 22px Inter,sans-serif';lx.fillStyle='#5d6470';lx.fillText('Développeur Full-Stack & Mobile · Paris',70,150);lx.fillText('ayoublakim148@gmail.com',70,182);
+ lx.fillStyle='#0c0e12';lx.fillRect(70,218,70,4);
+ lx.font='700 32px "Inter Tight",sans-serif';lx.fillText('Lettre de motivation',70,296);
+ const ps=["Madame, Monsieur,","Étudiant en Bachelor 3 Développement Full-Stack à l'EEMI Paris, je recherche un stage en développement web dès maintenant, puis une alternance en Master à partir de septembre 2027.","Je conçois des applications complètes, de l'interface à la base de données : une application Android de gestion de stock en C# / .NET MAUI (PFE-STOCK) et une boutique en ligne en Node.js / Express avec SQLite sur Turso (Dar Safa).","Mon parcours en économie-gestion et mon expérience d'analyste crédit chez Wafasalaf m'ont appris la rigueur et l'écoute des besoins métier. Curieux et autonome, j'aime travailler en équipe.","Je serais ravi d'échanger avec vous sur vos projets."];
+ lx.font='400 24px Inter,sans-serif';lx.fillStyle='#2b3039';let y=360;
+ ps.forEach(p=>{let line='';p.split(' ').forEach(w=>{const tst=line?line+' '+w:w;if(lx.measureText(tst).width>760){lx.fillText(line,70,y);y+=37;line=w}else line=tst});lx.fillText(line,70,y);y+=58});
+ lx.font='italic 500 34px Georgia,serif';lx.fillStyle='#0c0e12';lx.fillText('Ayoub Lakim',70,y+30);
+ ltx.needsUpdate=true}
+letter();document.fonts&&document.fonts.ready.then(letter);
+const paper=new T.Mesh(new T.PlaneGeometry(.78,1.1),new T.MeshStandardMaterial({map:ltx,roughness:.85,metalness:0,side:T.DoubleSide}));paper.visible=false;S.add(paper);
+const _p=new T.Vector3(),_q=new T.Quaternion(),_f=new T.Vector3(),_r=new T.Vector3(),_u=new T.Vector3();
 
 const mac=new T.Group();S.add(mac);let top=null,ready=false;
 const dl=new T.DRACOLoader();dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/gltf/');
@@ -301,6 +317,14 @@ function frame(){
  const on=ss(.24,.36,sp);scrM.color.setScalar(on);
  screen(sp);
  caps.forEach((g,i)=>{const u=g.userData;g.position.set(u.b.x,u.b.y+Math.sin(t*u.s+i)*.18+sp*(.6+(i%3)*.4),u.b.z);g.rotation.set(u.r[0]+t*.15*u.s+sp*2,u.r[1]+t*.2*u.s+sp*1.5,u.r[2])});
+ const f2=ss(.88,.99,sp);
+ if(window.__scr&&f2>0.001){window.__scr.getWorldPosition(_p);window.__scr.getWorldQuaternion(_q);
+  _f.set(0,0,-1).applyQuaternion(C.quaternion);_r.set(1,0,0).applyQuaternion(C.quaternion);_u.set(0,1,0).applyQuaternion(C.quaternion);
+  const tg=C.position.clone().addScaledVector(_f,2.3).addScaledVector(_r,narrow?0:.52).addScaledVector(_u,narrow?.12:-.02);
+  paper.position.lerpVectors(_p,tg,f2);paper.position.y+=Math.sin(f2*Math.PI)*.35;
+  paper.quaternion.copy(_q).slerp(C.quaternion,f2);paper.rotateZ(-.07*f2+Math.sin(t*1.3)*.015*f2);paper.rotateX(Math.sin(f2*Math.PI)*.4);
+  paper.scale.setScalar(.3+.7*f2);paper.visible=true}else paper.visible=false;
+
  R.render(S,C);
  if(!still)requestAnimationFrame(frame);
 }
